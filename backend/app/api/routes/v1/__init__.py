@@ -6,6 +6,7 @@ from .archival import router as archival_router
 from .auth import router as auth_router
 from .connections import router as connections_router
 from .dashboard import router as dashboard_router
+from .data_sources import router as data_sources_router
 from .developers import router as developers_router
 from .events import router as events_router
 from .external_connectors import router as external_connectors_router
@@ -45,7 +46,7 @@ v1_router.include_router(sdk_sync_router, tags=["External: Mobile SDK"])
 v1_router.include_router(sdk_token_router, tags=["External: Mobile SDK"])
 v1_router.include_router(user_invitation_code_router, tags=["External: Mobile SDK"])
 v1_router.include_router(token_router, tags=["External: Token"])
-v1_router.include_router(priorities_router)
+v1_router.include_router(data_sources_router, tags=["External: Data Sources"])
 
 # --- Internal: dashboard endpoints ---
 v1_router.include_router(auth_router, prefix="/auth", tags=["Internal: Auth"])
@@ -55,6 +56,7 @@ v1_router.include_router(api_keys_router, prefix="/developer", tags=["Internal: 
 v1_router.include_router(applications_router, tags=["Internal: Applications"])
 v1_router.include_router(dashboard_router, prefix="/dashboard", tags=["Internal: Dashboard"])
 v1_router.include_router(archival_router, tags=["Internal: Data Lifecycle"])
+v1_router.include_router(priorities_router, tags=["Internal: Priorities"])
 
 # --- System: provider webhooks and debug ---
 v1_router.include_router(garmin_webhooks_router, prefix="/garmin/webhooks", tags=["System: Garmin Webhooks"])
